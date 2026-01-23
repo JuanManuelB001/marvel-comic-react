@@ -1,4 +1,5 @@
-const urlData = `https://marvel.emreparker.com/v1`;
+
+import {urlData} from "../config/constants.js";
 export function Data(path) {
   return fetch(urlData + path).then((result) => result.json());
 }

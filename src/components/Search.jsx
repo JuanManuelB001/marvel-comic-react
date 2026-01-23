@@ -15,7 +15,7 @@ export function Search() {
 
     //DATOS
     //const data = urldata("/health"+"/"+characterName).then((data) => console.log(data)); // VALIDAR LA CONEXION CON LA API
-    const data = urldata(`/search/issues?q=${characterName}&limit=100`)
+    const data = urldata(`/search/issues?q=${characterName}&limit=15`)
       .then((results) => {
         setCharacterData(results);
         console.log(results);
