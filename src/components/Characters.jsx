@@ -30,14 +30,14 @@ export function Characters({ data, onClick }) {
   
   return (
     <div className="characters">
-      character
+      
       {data.map((character) => {
         return (
           <div key={character.id}>
-            <div className="caption">
-              {character.title}
+            <div className="characterCard">
               
-              { <img src={imagen[character.id]} alt={character.title} /> }
+              { <a href={character.detailUrl}> <img src={imagen[character.id]} alt={character.title} style={{width: "158px"}} /> </a>}
+              <div className="caption">{character.title}</div>
             </div>
           </div>
         );
