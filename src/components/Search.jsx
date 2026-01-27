@@ -2,15 +2,18 @@ import { useState } from "react";
 import "../styles/search.scss";
 import { Data as urldata } from "../Data/Data";
 import { Characters } from "./Characters";
+import { Loading } from "./Loading";
 export function Search() {
   const [characterName, setCharacterName] = useState("");
   const [CharacterData, setCharacterData] = useState(null);
   const [comicData, setComicData] = useState(null);
+  const [isLoanding, setIsLoading] = useState(false);
 
   const handleSubmit = (event) => {
     //IMPLEMENTAR DESPUES
+    // CARGANDO DATOS
+    setIsLoading(true);
     event.preventDefault();
-
     getCharacterData();
 
     //DATOS
@@ -19,10 +22,16 @@ export function Search() {
       .then((results) => {
         setCharacterData(results);
         console.log(results);
-      }).catch((error)=> {console.log("There was an Error, " + error)});
+      }).catch((error)=> {console.log("There was an Error, " + error)}
+    ).finally(()=>{
+      // CARGAR COMPLETA
+      setIsLoading(false);
+    })
+    ;
   };
 
   const getCharacterData = () => {
+    setCharacterName("");
     setCharacterData(null);
     setComicData(null);
   };
@@ -33,8 +42,12 @@ export function Search() {
     setCharacterName(event.target.value);
   };
 
-  const handleReset = () => {
+  const handleReset = (event) => {
     // IMPLEMENTAR DESPUES
+    event.preventDefault();
+    setCharacterName("");
+    setCharacterData(null);
+    setComicData(null);
   };
 
   const getComicData = () =>{
@@ -50,6 +63,7 @@ export function Search() {
           id="person"
           name="person"
           placeholder="ENTER CHARACTER"
+          value={characterName}
           onChange={handleChange}
         />
 
@@ -61,7 +75,14 @@ export function Search() {
         </div>
       </form>
      {
-  !comicData && CharacterData?.items[0]  && (
+      isLoanding && (
+       <Loading/>
+      )
+}
+  {
+
+  
+    !isLoanding && !comicData && CharacterData?.items[0]  && (
     <Characters
       data={CharacterData.items}
       onClick={getComicData}
