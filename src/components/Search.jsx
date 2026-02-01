@@ -57,7 +57,7 @@ export function Search() {
   return (
     <div>
       <form className="search" onSubmit={handleSubmit}>
-        <label htmlFor="person">Search a Character: </label>
+        <label htmlFor="person" className="character">Search a Character </label>
         <input
           type="text"
           id="person"
